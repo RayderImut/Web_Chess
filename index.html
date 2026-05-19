@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Chess</title>
+  <meta name="description" content="Modern web chess game with VS AI, local multiplayer, and training mode." />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/board.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <header class="topbar card">
+      <div class="brand">
+        <h1>Web Chess</h1>
+        <p data-i18n="appSubtitle">Main lokal, berlatih, atau lawan AI.</p>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="language-group" role="group" aria-label="Language">
+          <button class="btn btn-language active" data-language="id" type="button" aria-pressed="true">ID</button>
+          <button class="btn btn-language" data-language="en" type="button" aria-pressed="false">EN</button>
+        </div>
+        <button class="btn btn-ghost" id="themeToggleBtn" type="button" data-i18n="theme">Tema</button>
+        <button class="btn btn-ghost" id="flipBoardBtn" type="button" data-i18n="flipBoard">Balik Papan</button>
+        <button class="btn btn-danger" id="restartBtn" type="button" data-i18n="restart">Mulai Ulang</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="browserChess">Browser Chess</p>
+          <h2 data-i18n="gameSetup">Pengaturan Game</h2>
+          <p class="muted" data-i18n="gameSetupNote">Pilih mode permainan, tingkat AI, lalu mulai langkah pertama.</p>
+        </div>
+
+        <div class="control-section">
+          <div class="control-section-header">
+            <span class="step-badge">1</span>
+            <div>
+              <p class="control-title" data-i18n="gameMode">Mode permainan</p>
+              <p class="control-note" data-i18n="gameModeNote">Pilih cara kamu bermain.</p>
+            </div>
+          </div>
+
+          <div class="mode-group" role="group" aria-label="Game mode">
+            <button class="btn btn-mode active" data-mode="local" type="button" aria-pressed="true">Lokal</button>
+            <button class="btn btn-mode" data-mode="ai" type="button" aria-pressed="false">VS AI</button>
+            <button class="btn btn-mode" data-mode="training" type="button" aria-pressed="false">Latihan</button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <div class="control-section-header">
+            <span class="step-badge">2</span>
+            <div>
+              <p class="control-title" data-i18n="aiLevel">Tingkat AI</p>
+              <p class="control-note" data-i18n="aiLevelNote">Aktif saat kamu memilih VS AI.</p>
+            </div>
+          </div>
+
+          <div class="difficulty-group" id="difficultyGroup" role="group" aria-label="AI difficulty">
+            <button class="btn btn-difficulty" data-difficulty="easy" type="button" aria-pressed="false">Mudah</button>
+            <button class="btn btn-difficulty" data-difficulty="normal" type="button" aria-pressed="false">Normal</button>
+            <button class="btn btn-difficulty active" data-difficulty="medium" type="button" aria-pressed="true">Sedang</button>
+            <button class="btn btn-difficulty" data-difficulty="hard" type="button" aria-pressed="false">Sulit</button>
+            <button class="btn btn-difficulty" data-difficulty="veryhard" type="button" aria-pressed="false">Sangat Sulit</button>
+            <button class="btn btn-difficulty" data-difficulty="insane" type="button" aria-pressed="false">Ekstrem</button>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <div><span class="label" data-i18n="mode">Mode</span><strong id="modeLabel">Lokal</strong></div>
+          <div><span class="label" data-i18n="difficulty">Kesulitan</span><strong id="difficultyLabel">Sedang</strong></div>
+          <div><span class="label" data-i18n="turn">Giliran</span><strong id="turnLabel">Putih</strong></div>
+        </div>
+      </section>
+
+      <section class="board-panel card">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow" data-i18n="board">Papan</p>
+            <h3 id="statusTitle">Siap</h3>
+          </div>
+          <div class="panel-header-actions">
+            <button class="btn btn-ghost" id="hintBtn" type="button" data-i18n="hint">Petunjuk</button>
+            <button class="btn btn-ghost" id="undoBtn" type="button" data-i18n="undo">Urungkan</button>
+            <button class="btn btn-ghost" id="settingsBtn" type="button" data-i18n="help">Bantuan</button>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div id="board" class="board" aria-label="Chess board"></div>
+        </div>
+
+        <div class="status-row">
+          <div class="status-pill" id="gameStatePill">Menunggu</div>
+          <div class="status-pill subtle" id="clockHint">Timer mati</div>
+        </div>
+      </section>
+
+      <aside class="side-panel card">
+        <div class="side-section">
+          <p class="eyebrow" data-i18n="moveHistory">Riwayat langkah</p>
+          <ol id="historyList" class="history-list"></ol>
+        </div>
+
+        <div class="side-section">
+          <p class="eyebrow" data-i18n="clocks">Jam</p>
+          <div class="clock-grid">
+            <div class="clock-box">
+              <span class="label" data-i18n="white">Putih</span>
+              <strong id="whiteClock">05:00</strong>
+            </div>
+            <div class="clock-box">
+              <span class="label" data-i18n="black">Hitam</span>
+              <strong id="blackClock">05:00</strong>
+            </div>
+          </div>
+
+          <div class="timer-actions">
+            <button class="btn btn-ghost" id="timerToggleBtn" type="button">Timer: Mati</button>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <p class="eyebrow" data-i18n="notes">Catatan</p>
+          <p class="muted small" data-i18n="notesText">
+            Klik bidak, lalu klik kotak tujuan. Dalam mode VS AI, kamu bermain sebagai Putih.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module">
+    import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
+
+    window.Chess = Chess;
+    import("./js/main.js");
+  </script>
+</body>
+</html>
